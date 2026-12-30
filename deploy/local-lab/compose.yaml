@@ -1,0 +1,20 @@
+name: artex-local-lab
+services:
+  fixture:
+    image: python:3.13-alpine
+    network_mode: none
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 16
+    mem_limit: 96m
+    cpus: 0.5
+    volumes:
+      - type: bind
+        source: ./lab.py
+        target: /lab.py
+        read_only: true
+        bind:
+          create_host_path: false
+    command: ["python", "-IB", "/lab.py", "capture"]

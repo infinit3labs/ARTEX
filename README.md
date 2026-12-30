@@ -52,6 +52,8 @@ justify it, and every autonomous action passes through scope rules, approval gat
 
 ## Quick start
 
+Try the [local traffic lab](docs/local-lab.md) to generate four synthetic HTTP exchanges for **Traffic → Import HAR**. The fixture runs without an AI provider, a worker or a public target.
+
 ```bash
 git clone https://github.com/BaaRai/ARTEX.git
 cd ARTEX
