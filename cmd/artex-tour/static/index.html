@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARTEX Discovery Tour</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Tour navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div>
+          <div class="brand-title">ARTEX Discovery Tour</div>
+          <div class="brand-sub">Safe local feature walkthrough</div>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="View mode">
+        <button id="tab-tour" class="mode-btn active" role="tab" aria-selected="true" type="button">Guided Tour</button>
+        <button id="tab-map" class="mode-btn" role="tab" aria-selected="false" type="button">Feature Map</button>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-row">
+          <span>Tour progress</span>
+          <span id="progress-label">0 / 0</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <nav id="stage-nav" class="stage-nav" aria-label="Stages"></nav>
+
+      <div class="sidebar-footer">
+        <span>Shortcuts: <kbd>←</kbd> <kbd>→</kbd> step · <kbd>R</kbd> run</span>
+        <button id="theme-btn" class="ghost-btn" type="button">Theme</button>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <div id="load-error" class="error-banner" hidden></div>
+
+      <section id="tour-view" class="view">
+        <header class="stage-header">
+          <div class="badge-row" id="stage-badges"></div>
+          <h1 id="stage-title">Loading tour…</h1>
+          <p id="stage-subtitle" class="subtitle"></p>
+        </header>
+
+        <section class="panel">
+          <p id="stage-summary" class="summary"></p>
+          <h2 class="panel-heading">What this stage demonstrates</h2>
+          <ul id="stage-points" class="point-list"></ul>
+        </section>
+
+        <section class="panel run-panel">
+          <div class="panel-head-row">
+            <div>
+              <h2 class="panel-heading">Try it locally</h2>
+              <p class="muted" id="mode-caption"></p>
+            </div>
+            <div class="btn-row">
+              <button id="run-all-btn" class="secondary-btn" type="button">Run all</button>
+              <button id="run-btn" class="primary-btn" type="button">Run demo</button>
+            </div>
+          </div>
+
+          <div id="input-wrap" class="input-wrap" hidden>
+            <label for="custom-input" id="input-label" class="input-label"></label>
+            <div class="input-row">
+              <input id="custom-input" type="text" autocomplete="off" spellcheck="false" />
+              <button id="reset-input-btn" class="ghost-btn" type="button">Reset</button>
+            </div>
+            <div id="input-help" class="input-help"></div>
+          </div>
+
+          <div id="demo-result" class="demo-result" hidden>
+            <div class="result-meta">
+              <strong id="result-summary"></strong>
+              <span id="result-timing" class="chip chip-info"></span>
+            </div>
+            <div id="result-checks" class="checks"></div>
+            <p id="result-safety" class="result-safety"></p>
+            <details class="raw-details">
+              <summary>Structured JSON output</summary>
+              <div class="raw-actions">
+                <button id="copy-json-btn" class="ghost-btn" type="button">Copy JSON</button>
+              </div>
+              <pre id="result-json" class="code-block"></pre>
+            </details>
+          </div>
+        </section>
+
+        <section class="panel safe-panel" aria-label="Safe use guidance">
+          <h2 class="panel-heading">Safe use in approved &amp; controlled environments</h2>
+          <div class="safe-grid">
+            <div class="safe-item">
+              <div class="safe-label">Lab / local mode</div>
+              <p id="safe-lab"></p>
+            </div>
+            <div class="safe-item">
+              <div class="safe-label">Authorization</div>
+              <p id="safe-auth"></p>
+            </div>
+          </div>
+          <div class="safe-cols">
+            <div>
+              <div class="safe-label">Recommended controls</div>
+              <ul id="safe-controls" class="compact-list"></ul>
+            </div>
+            <div>
+              <div class="safe-label">Boundaries &amp; limits</div>
+              <ul id="safe-boundaries" class="compact-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel refs-panel">
+          <div class="refs-grid">
+            <div>
+              <div class="safe-label">Source files</div>
+              <div id="source-chips" class="chip-wrap"></div>
+            </div>
+            <div>
+              <div class="safe-label">Documentation</div>
+              <div id="doc-chips" class="chip-wrap"></div>
+            </div>
+          </div>
+          <div class="cmd-row">
+            <code id="example-cmd"></code>
+            <button id="copy-cmd-btn" class="ghost-btn" type="button">Copy CLI</button>
+          </div>
+        </section>
+
+        <footer class="stage-footer">
+          <button id="prev-btn" class="secondary-btn" type="button">← Previous</button>
+          <div class="footer-center">
+            <label class="done-toggle">
+              <input id="done-checkbox" type="checkbox" />
+              <span>Mark stage complete</span>
+            </label>
+            <div id="next-hint" class="next-hint"></div>
+          </div>
+          <button id="next-btn" class="primary-btn" type="button">Next →</button>
+        </footer>
+      </section>
+
+      <section id="map-view" class="view" hidden>
+        <header class="stage-header">
+          <div class="badge-row">
+            <span class="chip chip-tier">Complete Repository Map</span>
+            <span class="chip chip-mode">Packages · Binaries · Labs</span>
+          </div>
+          <h1>All ARTEX Codebase Features</h1>
+          <p class="subtitle">Every major subsystem, including components that require PostgreSQL, Docker, an LLM provider, or optional sidecars.</p>
+        </header>
+
+        <div class="map-toolbar">
+          <input id="map-filter" type="search" placeholder="Filter packages, capabilities, or requirements…" aria-label="Filter feature map" />
+          <span id="map-count" class="muted"></span>
+        </div>
+
+        <div id="map-grid" class="map-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

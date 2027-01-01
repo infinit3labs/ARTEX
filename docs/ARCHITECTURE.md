@@ -223,6 +223,7 @@ keep their receipts after the raw capture is gone.
 
 ## 7. Where to look next
 
+- `docs/feature-tour.md` (`go run ./cmd/artex-tour serve`) for an interactive, safe tour of the codebase.
 - `docs/OPS.md` for startup, configuration precedence, backup and key rotation.
 - `docs/vulnerability-traffic-evidence.md` for how a finding keeps its receipts.
 - `docs/traffic-rewrite-rules.md` for the rewrite engine.
